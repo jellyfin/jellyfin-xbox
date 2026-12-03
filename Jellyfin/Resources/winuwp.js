@@ -8,7 +8,7 @@ if ('XBOX_SERIES_S' === 'true' && window === window.top && /^https?:$/.test(loca
             return;
         }
 
-        const { getItem, setItem } = Storage.prototype;
+        const { getItem: origGetItem, setItem: origSetItem } = Storage.prototype;
         const fastFadeinKey = /^(?:(?:[0-9a-f]{32}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})-)?fastFadein$/i;
 
         Storage.prototype.getItem = function (key) {
@@ -16,12 +16,12 @@ if ('XBOX_SERIES_S' === 'true' && window === window.top && /^https?:$/.test(loca
                 return 'false';
             }
 
-            return getItem.apply(this, arguments);
+            return origGetItem.apply(this, arguments);
         };
 
         Storage.prototype.setItem = function (key) {
             if (this !== storage || typeof key !== 'string' || !fastFadeinKey.test(key)) {
-                return setItem.apply(this, arguments);
+                return origSetItem.apply(this, arguments);
             }
         };
 
@@ -42,15 +42,22 @@ if ('XBOX_SERIES_S' === 'true' && window === window.top && /^https?:$/.test(loca
         const observer = new MutationObserver(records => {
             for (const record of records) {
                 for (const node of record.addedNodes) {
-                    if (node.nodeType !== 1) continue;
+                    if (node.nodeType !== 1) {
+                        continue;
+                    }
+
                     const checkbox = node.id === 'chkFadein' ? node : node.querySelector('#chkFadein');
-                    if (checkbox) disableFasterAnimations(checkbox);
+                    if (checkbox) {
+                        disableFasterAnimations(checkbox);
+                    }
                 }
             }
         });
         observer.observe(document, { childList: true, subtree: true });
         const checkbox = document.getElementById('chkFadein');
-        if (checkbox) disableFasterAnimations(checkbox);
+        if (checkbox) {
+            disableFasterAnimations(checkbox);
+        }
     })();
 }
 
