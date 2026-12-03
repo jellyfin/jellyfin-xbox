@@ -299,10 +299,9 @@ public sealed class JellyfinWebViewModel : ObservableRecipient, IDisposable, IRe
         AddDeviceFormToUserAgent();
         await InjectNativeShellScript().ConfigureAwait(true);
         _logger.LogInformation(
-            "WebView2 startup: console model={ConsoleModel}, runtime={RuntimeVersion}, disable GPU rasterization selected={GpuRasterizationOverride}, disable faster animations selected={FastFadeinOverride}",
+            "WebView2 startup: console model={ConsoleModel}, runtime={RuntimeVersion}, disable GPU rasterization selected={GpuRasterizationOverride}",
             AppUtils.XboxModel,
             WebView.CoreWebView2.Environment.BrowserVersionString,
-            AppUtils.IsXboxSeriesS,
             AppUtils.IsXboxSeriesS);
 
         WebView.Source = uri;

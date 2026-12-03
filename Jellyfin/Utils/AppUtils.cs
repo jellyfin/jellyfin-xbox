@@ -1,4 +1,5 @@
 using System;
+using Windows.Security.ExchangeActiveSyncProvisioning;
 using Windows.System.Profile;
 
 namespace Jellyfin.Utils;
@@ -8,11 +9,7 @@ namespace Jellyfin.Utils;
 /// </summary>
 public class AppUtils
 {
-    private const uint GamingDeviceVendorIdMicrosoft = 0xC2EC5032;
-    private const uint GamingDeviceDeviceIdXboxSeriesS = 0x1D27FABB;
-    private const uint GamingDeviceDeviceIdXboxSeriesX = 0x2F7A3DFF;
-
-    private static readonly Lazy<uint?> _xboxDeviceId = new(ReadXboxDeviceId);
+    private static readonly Lazy<string> _consoleModel = new(ReadConsoleModel);
     private static bool? _isXbox = null;
 
     /// <summary>
@@ -35,18 +32,12 @@ public class AppUtils
     /// <summary>
     /// Gets a value indicating whether the current console is an Xbox Series S.
     /// </summary>
-    public static bool IsXboxSeriesS => _xboxDeviceId.Value == GamingDeviceDeviceIdXboxSeriesS;
+    public static bool IsXboxSeriesS => _consoleModel.Value is "Xbox Series S";
 
     /// <summary>
     /// Gets the console model for diagnostics.
     /// </summary>
-    public static string XboxModel => _xboxDeviceId.Value switch
-    {
-        GamingDeviceDeviceIdXboxSeriesS => "Xbox Series S",
-        GamingDeviceDeviceIdXboxSeriesX => "Xbox Series X",
-        uint id => $"Xbox model 0x{id:X8}",
-        _ => "Unknown",
-    };
+    public static string XboxModel => _consoleModel.Value ?? "Unknown";
 
     /// <summary>
     /// Gets the current applications version.
@@ -79,7 +70,7 @@ public class AppUtils
         }
     }
 
-    private static uint? ReadXboxDeviceId()
+    private static string? ReadConsoleModel()
     {
         if (GetDeviceFormFactorType() != DeviceFormFactorType.Xbox)
         {
@@ -88,27 +79,11 @@ public class AppUtils
 
         try
         {
-            return GetGamingDeviceModelInformation(out var info) >= 0 && info._vendorId == GamingDeviceVendorIdMicrosoft
-                ? info._deviceId
-                : null;
+            return new EasClientDeviceInformation().SystemProductName;
         }
-        catch (DllNotFoundException)
+        catch (Exception)
         {
             return null;
         }
-        catch (EntryPointNotFoundException)
-        {
-            return null;
-        }
-    }
-
-    [System.Runtime.InteropServices.DllImport("api-ms-win-gaming-deviceinformation-l1-1-0.dll")]
-    private static extern int GetGamingDeviceModelInformation(out GamingDeviceModelInformation info);
-
-    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    private struct GamingDeviceModelInformation
-    {
-        public uint _vendorId;
-        public uint _deviceId;
     }
 }
