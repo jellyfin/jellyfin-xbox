@@ -202,6 +202,13 @@ public sealed class JellyfinWebViewModel : ObservableRecipient, IDisposable, IRe
         }
 
         Environment.SetEnvironmentVariable("WEBVIEW2_DEFAULT_BACKGROUND_COLOR", "00000000");
+
+        // Work around missing text after suspend/resume on Xbox Series S (#126).
+        if (AppUtils.IsXboxSeriesS)
+        {
+            Environment.SetEnvironmentVariable("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", "--disable-gpu-rasterization");
+        }
+
         WebView = new WebView2();
         WebView.CoreWebView2Initialized += WView_CoreWebView2Initialized;
         WebView.NavigationCompleted += JellyfinWebView_NavigationCompleted;
@@ -291,6 +298,12 @@ public sealed class JellyfinWebViewModel : ObservableRecipient, IDisposable, IRe
 
         AddDeviceFormToUserAgent();
         await InjectNativeShellScript().ConfigureAwait(true);
+        _logger.LogInformation(
+            "WebView2 startup: console model={ConsoleModel}, runtime={RuntimeVersion}, disable GPU rasterization selected={GpuRasterizationOverride}, disable faster animations selected={FastFadeinOverride}",
+            AppUtils.XboxModel,
+            WebView.CoreWebView2.Environment.BrowserVersionString,
+            AppUtils.IsXboxSeriesS,
+            AppUtils.IsXboxSeriesS);
 
         WebView.Source = uri;
 

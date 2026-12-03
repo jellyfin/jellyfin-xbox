@@ -35,6 +35,7 @@ public class NativeShellScriptLoader : INativeShellScriptLoader
             Wrap(assembly.GetCustomAttribute<AssemblyTitleAttribute>().Title, '\''));
         nativeShellScript = nativeShellScript.Replace("APP_VERSION", Wrap(AppUtils.AppVersion.ToString(), '\''));
         nativeShellScript = nativeShellScript.Replace("PLAYER_MODE", Central.Settings.PlayerMode.ToString());
+        nativeShellScript = nativeShellScript.Replace("XBOX_SERIES_S", AppUtils.IsXboxSeriesS ? "true" : "false");
         nativeShellScript = nativeShellScript.Replace("NATIVE_CODEC_SUPPORT", await ProbeCodecSupportAsync());
 
         nativeShellScript = nativeShellScript.Replace("DEVICE_NAME", Wrap(ResolveDeviceName(), '\''));

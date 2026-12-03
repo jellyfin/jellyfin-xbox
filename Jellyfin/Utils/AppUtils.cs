@@ -8,6 +8,11 @@ namespace Jellyfin.Utils;
 /// </summary>
 public class AppUtils
 {
+    private const uint GamingDeviceVendorIdMicrosoft = 0xC2EC5032;
+    private const uint GamingDeviceDeviceIdXboxSeriesS = 0x1D27FABB;
+    private const uint GamingDeviceDeviceIdXboxSeriesX = 0x2F7A3DFF;
+
+    private static readonly Lazy<uint?> XboxDeviceId = new(ReadXboxDeviceId);
     private static bool? _isXbox = null;
 
     /// <summary>
@@ -26,6 +31,22 @@ public class AppUtils
             return _isXbox.Value;
         }
     }
+
+    /// <summary>
+    /// Gets a value indicating whether the current console is an Xbox Series S.
+    /// </summary>
+    public static bool IsXboxSeriesS => XboxDeviceId.Value == GamingDeviceDeviceIdXboxSeriesS;
+
+    /// <summary>
+    /// Gets the console model for diagnostics.
+    /// </summary>
+    public static string XboxModel => XboxDeviceId.Value switch
+    {
+        GamingDeviceDeviceIdXboxSeriesS => "Xbox Series S",
+        GamingDeviceDeviceIdXboxSeriesX => "Xbox Series X",
+        uint id => $"Xbox model 0x{id:X8}",
+        _ => "Unknown",
+    };
 
     /// <summary>
     /// Gets the current applications version.
@@ -56,5 +77,38 @@ public class AppUtils
             default:
                 return DeviceFormFactorType.Desktop;
         }
+    }
+
+    private static uint? ReadXboxDeviceId()
+    {
+        if (GetDeviceFormFactorType() != DeviceFormFactorType.Xbox)
+        {
+            return null;
+        }
+
+        try
+        {
+            return GetGamingDeviceModelInformation(out var info) >= 0 && info.VendorId == GamingDeviceVendorIdMicrosoft
+                ? info.DeviceId
+                : null;
+        }
+        catch (DllNotFoundException)
+        {
+            return null;
+        }
+        catch (EntryPointNotFoundException)
+        {
+            return null;
+        }
+    }
+
+    [System.Runtime.InteropServices.DllImport("api-ms-win-gaming-deviceinformation-l1-1-0.dll")]
+    private static extern int GetGamingDeviceModelInformation(out GamingDeviceModelInformation info);
+
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct GamingDeviceModelInformation
+    {
+        public uint VendorId;
+        public uint DeviceId;
     }
 }
