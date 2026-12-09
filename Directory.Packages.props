@@ -14,7 +14,7 @@
         <PackageVersion Include="Microsoft.Web.WebView2" Version="1.0.4370.26"/>
         <PackageVersion Include="System.Text.Json" Version="11.0.0" />
         <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-        <PackageVersion Include="CommunityToolkit.Uwp.Triggers" Version="8.2.251219" />
+        <PackageVersion Include="CommunityToolkit.Uwp.Triggers" Version="8.3.261208" />
         <PackageVersion Include="CommunityToolkit.Uwp.Helpers" Version="8.2.251219" />
         <PackageVersion Include="CommunityToolkit.Uwp.Controls.Primitives" Version="8.2.251219" />
         <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
