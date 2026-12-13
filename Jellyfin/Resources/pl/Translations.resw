@@ -195,4 +195,28 @@ Podczas uruchamiania na komputerze mogą wystąpić błędy.</value>
   <data name="Settings.Logs.Title" xml:space="preserve">
     <value>Pliki dziennika</value>
   </data>
+  <data name="Settings.Values.ForceEnableTV.Text" xml:space="preserve">
+    <value>Wymuś tryb TV</value>
+  </data>
+  <data name="Settings.Values.ForceEnable4KSupport.Text" xml:space="preserve">
+    <value>Wymuś obsługę 4K</value>
+  </data>
+  <data name="Settings.Values.ForceEnableHevcSupport.Text" xml:space="preserve">
+    <value>Wymuś włączenie obsługi HEVC</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Text" xml:space="preserve">
+    <value>Odtwarzacz wideo (EKSPERYMENTALNY)</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Web.Text" xml:space="preserve">
+    <value>Odtwarzacz internetowy (domyślny)</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Native.Text" xml:space="preserve">
+    <value>Natywny odtwarzacz Windows</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Vlc.Text" xml:space="preserve">
+    <value>Odtwarzacz VLC</value>
+  </data>
+  <data name="Settings.Values.PlayerModeHint.Text" xml:space="preserve">
+    <value>USTAWIENIE EKSPERYMENTALNE. Wymaga ponownego uruchomienia aplikacji po zmianie; w razie wystąpienia problemów prosimy o powrót do odtwarzacza internetowego.</value>
+  </data>
 </root>
