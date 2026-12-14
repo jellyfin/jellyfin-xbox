@@ -257,4 +257,25 @@ Es werden beim Betrieb auf einem PC möglicherweise Fehler auftreten.</value>
   <data name="Settings.Values.ForceEnableTV.Text" xml:space="preserve">
     <value>TV Modus erzwingen</value>
   </data>
+  <data name="Settings.Values.PlayerModeHint.Text" xml:space="preserve">
+    <value>EXPERIMENTELLE EINSTELLUNG. Erfordert App-Neustart nach Änderung. Wenn Du Probleme bemerkst, stelle bitte zurück auf Web Player.</value>
+  </data>
+  <data name="Settings.Values.ForceEnable4KSupport.Text" xml:space="preserve">
+    <value>Aktivierung 4K Unterstützung erzwingen</value>
+  </data>
+  <data name="Settings.Values.ForceEnableHevcSupport.Text" xml:space="preserve">
+    <value>Aktivierung HEVC Unterstützung erzwingen</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Text" xml:space="preserve">
+    <value>Videoplayer (EXPERIMENTELL)</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Web.Text" xml:space="preserve">
+    <value>Webplayer (Standard)</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Native.Text" xml:space="preserve">
+    <value>Nativer Windows-Player</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Vlc.Text" xml:space="preserve">
+    <value>VLC-Player</value>
+  </data>
 </root>
