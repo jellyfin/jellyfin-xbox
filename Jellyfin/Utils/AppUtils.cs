@@ -1,4 +1,5 @@
 using System;
+using Windows.Security.ExchangeActiveSyncProvisioning;
 using Windows.System.Profile;
 
 namespace Jellyfin.Utils;
@@ -8,6 +9,7 @@ namespace Jellyfin.Utils;
 /// </summary>
 public class AppUtils
 {
+    private static readonly Lazy<string> _consoleModel = new(ReadConsoleModel);
     private static bool? _isXbox = null;
 
     /// <summary>
@@ -26,6 +28,16 @@ public class AppUtils
             return _isXbox.Value;
         }
     }
+
+    /// <summary>
+    /// Gets a value indicating whether the current console is an Xbox Series S.
+    /// </summary>
+    public static bool IsXboxSeriesS => _consoleModel.Value is "Xbox Series S";
+
+    /// <summary>
+    /// Gets the console model for diagnostics.
+    /// </summary>
+    public static string XboxModel => _consoleModel.Value ?? "Unknown";
 
     /// <summary>
     /// Gets the current applications version.
@@ -55,6 +67,23 @@ public class AppUtils
                 return DeviceFormFactorType.Holographic;
             default:
                 return DeviceFormFactorType.Desktop;
+        }
+    }
+
+    private static string? ReadConsoleModel()
+    {
+        if (GetDeviceFormFactorType() != DeviceFormFactorType.Xbox)
+        {
+            return null;
+        }
+
+        try
+        {
+            return new EasClientDeviceInformation().SystemProductName;
+        }
+        catch (Exception)
+        {
+            return null;
         }
     }
 }
