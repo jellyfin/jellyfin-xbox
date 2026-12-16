@@ -195,4 +195,28 @@ Je kan bugs tegenkomen bij het draaien op een desktop PC.</value>
 
 {0}</value>
   </data>
+  <data name="Settings.Values.ForceEnableTV.Text" xml:space="preserve">
+    <value>Forceer TV Modus</value>
+  </data>
+  <data name="Settings.Values.ForceEnable4KSupport.Text" xml:space="preserve">
+    <value>4K ondersteuning forceren</value>
+  </data>
+  <data name="Settings.Values.ForceEnableHevcSupport.Text" xml:space="preserve">
+    <value>HEVC ondersteuning forceren</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Text" xml:space="preserve">
+    <value>Videospeler (EXPERIMENTEEL)</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Web.Text" xml:space="preserve">
+    <value>Web speler (standaard)</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Native.Text" xml:space="preserve">
+    <value>Ingebouwde Windows speler</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Vlc.Text" xml:space="preserve">
+    <value>VLC Speler</value>
+  </data>
+  <data name="Settings.Values.PlayerModeHint.Text" xml:space="preserve">
+    <value>EXPERIMENTELE INSTELLING. De app moet opnieuw worden opgestart wanneer deze veranderd wordt, als je problemen ondervindt verander dan terug naar de Web speler.</value>
+  </data>
 </root>
