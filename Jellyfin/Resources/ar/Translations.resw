@@ -198,4 +198,25 @@
   <data name="Settings.Values.ForceEnableTV.Text" xml:space="preserve">
     <value>فرض نمط التلفاز</value>
   </data>
+  <data name="Settings.Values.ForceEnable4KSupport.Text" xml:space="preserve">
+    <value>فرض تفعيل دعم 4K</value>
+  </data>
+  <data name="Settings.Values.ForceEnableHevcSupport.Text" xml:space="preserve">
+    <value>فرض تفعيل دعم HEVC</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Text" xml:space="preserve">
+    <value>مشغل فيديو (تجريبي)</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Web.Text" xml:space="preserve">
+    <value>مشغل ويب (افتراضي)</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Native.Text" xml:space="preserve">
+    <value>مشغل ويندوز أصلي</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Vlc.Text" xml:space="preserve">
+    <value>مشغل VLC</value>
+  </data>
+  <data name="Settings.Values.PlayerModeHint.Text" xml:space="preserve">
+    <value>اعداد تجريبي. يحتاج لإعادة تشغيل التطبيق عند التغيير, إذا واجهت مشكلة يرجى العودة إلى مشغل الويب.</value>
+  </data>
 </root>
