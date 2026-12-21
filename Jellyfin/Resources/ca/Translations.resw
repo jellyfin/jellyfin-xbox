@@ -97,4 +97,126 @@
   <data name="Dialog.Crash.Title" xml:space="preserve">
     <value>Error</value>
   </data>
+  <data name="OnBoarding.Connect.Text" xml:space="preserve">
+    <value>Connecta</value>
+  </data>
+  <data name="OnBoarding.ConnectTo.Text" xml:space="preserve">
+    <value>Connecta el servidor de Jellyfin.</value>
+  </data>
+  <data name="OnBoarding.ServerDiscovery.Empty.Text" xml:space="preserve">
+    <value>No s'han trobat servidors locals.</value>
+  </data>
+  <data name="OnBoarding.ServerDiscovery.Header.Text" xml:space="preserve">
+    <value>Servidors locals.</value>
+  </data>
+  <data name="OnBoarding.ServerList.Error.Text" xml:space="preserve">
+    <value>S'ha intentat connectar a:</value>
+  </data>
+  <data name="OnBoarding.ServerLookup.Header.Text" xml:space="preserve">
+    <value>S'ha intentat connectar a:</value>
+  </data>
+  <data name="OnBoarding.ServerUri.Placeholder" xml:space="preserve">
+    <value>ex: 192.168.1.100:8096 o demo.jellyfin.org</value>
+  </data>
+  <data name="ServerLookupValidation.Error.Fallback.Text" xml:space="preserve">
+    <value>Error desconegut en validar la resposta del servidor.</value>
+  </data>
+  <data name="ServerLookupValidation.Error.General.Text" xml:space="preserve">
+    <value>Excepció en analitzar la resposta del servidor: {0}</value>
+  </data>
+  <data name="ServerLookupValidation.Error.NoServerDetected.Text" xml:space="preserve">
+    <value>No sembla que l'URL sol·licitat executi un servidor Jellyfin.</value>
+  </data>
+  <data name="ServerLookupValidation.Error.ProductName.Text" xml:space="preserve">
+    <value>ProductName '{0}' no és l'esperat '{1}'.</value>
+  </data>
+  <data name="ServerLookupValidation.Error.ServerVersion.Invalid.Text" xml:space="preserve">
+    <value>Format no vàlid de versió del servidor: «{0}»</value>
+  </data>
+  <data name="Settings.UploadLogfile.Text" xml:space="preserve">
+    <value>Puja el fitxer de registre</value>
+  </data>
+  <data name="UrlValidation.Error.NoInput.Text" xml:space="preserve">
+    <value>Introduïu una adreça de servidor.</value>
+  </data>
+  <data name="WebView.Error.InitializationFailed.Text" xml:space="preserve">
+    <value>No s'ha pogut inicialitzat WebView.</value>
+  </data>
+  <data name="OnBoarding.VersionHeader.Text" xml:space="preserve">
+    <value>Versió de Jellyfin per a l'aplicació de l'Xbox:</value>
+  </data>
+  <data name="ServerLookupValidation.Error.ServerVersion.MinimumSupported.Text" xml:space="preserve">
+    <value>La versió mínima admesa del servidor és {0}, però el servidor està executant la {1}.</value>
+  </data>
+  <data name="ServerValidation.Error.Rejected.Text" xml:space="preserve">
+    <value>No s'ha pogut connectar al servidor a «{0}». Codi d'estat: {1} - {2}</value>
+  </data>
+  <data name="Settings.UploadLogfile.Failure.Text" xml:space="preserve">
+    <value>S'ha produït un error en carregar el fitxer actual de registre. Torneu-ho a intentar.</value>
+  </data>
+  <data name="Settings.UploadLogfile.Success.Text" xml:space="preserve">
+    <value>El fitxer actual de registre s'ha pujat al vostre servidor de Jellyfin.</value>
+  </data>
+  <data name="Settings.Values.AutoRefresh.Text" xml:space="preserve">
+    <value>Configura la freqüència de refresc de la pantalla a la freqüència de refresc del contingut multimèdia</value>
+  </data>
+  <data name="Settings.Values.AutoRefresh.Unsupported.Text" xml:space="preserve">
+    <value>La freqüència automàtica de refresc de la pantalla no és compatible en aquest dispositiu.</value>
+  </data>
+  <data name="Settings.Values.AutoResolution.Text" xml:space="preserve">
+    <value>Configura la resolució de la pantalla a la del contingut multimèdia</value>
+  </data>
+  <data name="Settings.Values.AutoResolution.Unsupported.Text" xml:space="preserve">
+    <value>La resolució de pantalla no és compatible amb aquest dispositiu.</value>
+  </data>
+  <data name="UrlValidation.Error.General.Text" xml:space="preserve">
+    <value>No s'ha pogut connectar al servidor a "{0}". Error:
+
+{1}</value>
+  </data>
+  <data name="UrlValidation.Error.Timeout.Text" xml:space="preserve">
+    <value>La sol·licitud ha superat el temps límit. Comproveu la connexió a la xarxa i torneu-ho a intentar.</value>
+  </data>
+  <data name="WebView.Error.NavigationFailed.Text" xml:space="preserve">
+    <value>Ha fallat la navegació. Motiu:
+
+{0}</value>
+  </data>
+  <data name="WebView.Error.ValidationFailed.Text" xml:space="preserve">
+    <value>El servidor {0} de Jellyfin no es troba disponible:
+
+{1}</value>
+  </data>
+  <data name="Settings.UploadLogfile.Latest.Text" xml:space="preserve">
+    <value>Registre actual</value>
+  </data>
+  <data name="Settings.Logs.Title" xml:space="preserve">
+    <value>Fitxers de registre</value>
+  </data>
+  <data name="Settings.Values.ForceEnable4KSupport.Text" xml:space="preserve">
+    <value>Forçar l'habilitació del suport 4K</value>
+  </data>
+  <data name="Settings.Values.ForceEnableHevcSupport.Text" xml:space="preserve">
+    <value>Força l'habilitació del suport per a HEVC</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Text" xml:space="preserve">
+    <value>Reproductor de vídeo (EXPERIMENTAL)</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Web.Text" xml:space="preserve">
+    <value>Reproductor web (per defecte)</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Native.Text" xml:space="preserve">
+    <value>Reproductor natiu per al Windows</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Vlc.Text" xml:space="preserve">
+    <value>Reproductor VLC</value>
+  </data>
+  <data name="Settings.Values.PlayerModeHint.Text" xml:space="preserve">
+    <value>CONFIGURACIÓ EXPERIMENTAL. Requereix reiniciar l'aplicació si es modifica; si teniu problemes, torneu a fer servir el reproductor web.</value>
+  </data>
+  <data name="Dialog.Warning.LayoutScaling" xml:space="preserve">
+    <value>No s'ha pogut desactivar l'escalat del disseny. Aquesta aplicació no està dissenyada per executar-se en un ordinador de sobretaula, sinó només en un dispositiu Xbox.
+
+És possible que trobeu errors si l'executeu en un ordinador.</value>
+  </data>
 </root>
