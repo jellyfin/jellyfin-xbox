@@ -189,4 +189,10 @@ PC-n futtatva hibákba ütközhet.</value>
   <data name="ServerLookupValidation.Error.ProductName.Text" xml:space="preserve">
     <value>TermékNév ‘{0}’ nem egyezik az elvárttal ‘{1}’.</value>
   </data>
+  <data name="Settings.UploadLogfile.Latest.Text" xml:space="preserve">
+    <value>Jelenlegi napló</value>
+  </data>
+  <data name="Settings.Logs.Title" xml:space="preserve">
+    <value>Naplófájlok</value>
+  </data>
 </root>
