@@ -195,4 +195,28 @@ Des bugs peuvent se produire sur PC.</value>
   <data name="Settings.Logs.Title" xml:space="preserve">
     <value>Fichiers journaux</value>
   </data>
+  <data name="Settings.Values.ForceEnableTV.Text" xml:space="preserve">
+    <value>Forcer le mode TV</value>
+  </data>
+  <data name="Settings.Values.ForceEnable4KSupport.Text" xml:space="preserve">
+    <value>Forcer l'activation de la prise en charge 4K</value>
+  </data>
+  <data name="Settings.Values.ForceEnableHevcSupport.Text" xml:space="preserve">
+    <value>Forcer l'activation de la prise en charge HEVC</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Text" xml:space="preserve">
+    <value>Lecteur vidéo (EXPÉRIMENTAL)</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Web.Text" xml:space="preserve">
+    <value>Lecteur Web (par défaut)</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Native.Text" xml:space="preserve">
+    <value>Lecteur Windows natif</value>
+  </data>
+  <data name="Settings.Values.PlayerMode.Vlc.Text" xml:space="preserve">
+    <value>Lecteur VLC</value>
+  </data>
+  <data name="Settings.Values.PlayerModeHint.Text" xml:space="preserve">
+    <value>PARAMÈTRE EXPÉRIMENTAL. Nécessite un redémarrage de l'application après modification ; en cas de problème, veuillez revenir au lecteur Web.</value>
+  </data>
 </root>
